@@ -1,238 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chiye Ma — Ph.D. Candidate, City University of Hong Kong</title>
-<meta name="description" content="Chiye Ma, Ph.D. candidate at City University of Hong Kong. Research: reinforcement learning, large language models, optimization, manufacturing systems.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiye Ma | Ph.D. Candidate, IEOR, City University of Hong Kong</title>
+<meta name="description" content="Chiye Ma, Ph.D. candidate in Industrial Engineering & Operations Research at City University of Hong Kong. Reinforcement learning, language models and optimization for decision-making in manufacturing and supply-chain systems.">
 <style>
-  :root {
-    --accent: #14507a;
-    --accent-light: #e8f0f6;
-    --text: #24292f;
-    --muted: #57606a;
-    --border: #d8dee4;
-    --bg: #ffffff;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: var(--text); background: var(--bg); line-height: 1.65;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #222;
+    background: #fff;
   }
-  .container { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
-  header { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; margin-bottom: 40px; }
-  header img {
-    width: 170px; height: 170px; object-fit: cover; object-position: top;
-    border-radius: 50%; border: 3px solid var(--accent-light);
-  }
-  h1 { font-size: 2rem; font-weight: 700; }
-  .tagline { color: var(--muted); font-size: 1.05rem; margin-top: 4px; }
-  .links { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .links a {
-    display: inline-block; padding: 6px 14px; border: 1px solid var(--border);
-    border-radius: 20px; text-decoration: none; color: var(--accent);
-    font-size: 0.9rem; transition: background 0.15s;
-  }
-  .links a:hover { background: var(--accent-light); }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 32px; }
+  a { color: #1a5fa0; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .intro { overflow: hidden; }
+  .intro img { float: right; width: 150px; height: 150px; object-fit: cover; object-position: top; border-radius: 4px; margin: 0 0 12px 24px; }
+  h1 { font-size: 1.9rem; font-weight: 600; margin: 0 0 4px; }
+  h1 .zh { white-space: nowrap; font-weight: 400; color: #555; font-size: 1.4rem; margin-left: 6px; }
+  .role { margin: 0 0 12px; color: #444; }
+  .links { margin: 0; }
+  .links a { white-space: nowrap; }
+  .sep { color: #aaa; margin: 0 6px; }
+
   h2 {
-    font-size: 1.25rem; color: var(--accent); margin: 36px 0 14px;
-    padding-bottom: 6px; border-bottom: 2px solid var(--accent-light);
+    font-size: 1.15rem; font-weight: 600;
+    margin: 36px 0 12px; padding-bottom: 4px;
+    border-bottom: 1px solid #e2e2e2;
   }
-  p { margin-bottom: 10px; }
-  a { color: var(--accent); }
-  .interests { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-  .interests span {
-    background: var(--accent-light); color: var(--accent);
-    padding: 5px 14px; border-radius: 16px; font-size: 0.9rem;
+  h3 { font-size: 1rem; font-weight: 600; margin: 20px 0 8px; color: #444; }
+  p { margin: 0 0 12px; }
+
+  ul.pubs, ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.pubs li { margin-bottom: 12px; }
+  .ptitle { font-weight: 500; }
+  .authors, .venue { color: #555; }
+  .venue em { font-style: italic; }
+  .me { font-weight: 600; color: #222; }
+
+  .row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+  .row .when { color: #666; white-space: nowrap; }
+  .muted { color: #666; }
+  ul.plain li { margin-bottom: 8px; }
+
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid #e2e2e2; color: #888; font-size: 0.85rem; }
+
+  @media (max-width: 600px) {
+    main { padding-top: 28px; }
+    .intro { text-align: center; }
+    .intro img { float: none; display: block; width: 120px; height: 120px; margin: 0 auto 16px; }
+    .row { flex-direction: column; gap: 0; }
   }
-  .pub { margin-bottom: 14px; padding-left: 16px; border-left: 3px solid var(--accent-light); }
-  .pub .title { font-weight: 600; }
-  .pub .venue { color: var(--muted); font-style: italic; font-size: 0.95rem; }
-  .pub .status { color: var(--muted); font-size: 0.88rem; }
-  .pub .title a { color: inherit; text-decoration: none; }
-  .pub .title a:hover { color: var(--accent); text-decoration: underline; }
-  .pub .desc { font-size: 0.95rem; margin-top: 2px; }
-  h3 { font-size: 1rem; margin: 22px 0 10px; }
-  section ul { padding-left: 20px; }
-  section li { margin-bottom: 8px; }
-  .edu-item { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
-  .edu-item .degree { font-weight: 600; }
-  .edu-item .school { color: var(--muted); }
-  .edu-item .years { color: var(--muted); white-space: nowrap; font-size: 0.92rem; }
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
-  @media (max-width: 600px) { header { justify-content: center; text-align: center; } .links { justify-content: center; } }
 </style>
 </head>
 <body>
-<div class="container">
+<main>
 
-  <header>
-    <img src="profile.jpg" alt="Chiye Ma">
-    <div>
-      <h1>Chiye Ma 马驰野</h1>
-      <p class="tagline">Ph.D. Candidate<br>City University of Hong Kong</p>
-      <div class="links">
-        <a href="mailto:chiyema2-c@my.cityu.edu.hk">Email</a>
-        <a href="https://scholar.google.com/citations?user=SuC2EXYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-        <a href="https://orcid.org/0000-0002-4002-1477" target="_blank" rel="noopener">ORCID</a>
-        <a href="https://github.com/machiye" target="_blank" rel="noopener">GitHub</a>
-        <a href="Chiye_Ma_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-      </div>
+  <header class="intro">
+    <img src="profile.jpg" alt="Photo of Chiye Ma">
+    <div class="text">
+      <h1>Chiye Ma<span class="zh">马驰野</span></h1>
+      <p class="role">
+        Ph.D. Candidate, Industrial Engineering &amp; Operations Research<br>
+        Department of Mechanical Engineering, City University of Hong Kong
+      </p>
+      <p class="links">
+        <a href="mailto:chiyema2-c@my.cityu.edu.hk">Email</a><span class="sep">/</span><a href="Chiye_Ma_CV.pdf">CV</a><span class="sep">/</span><a href="https://scholar.google.com/citations?user=SuC2EXYAAAAJ">Google Scholar</a><span class="sep">/</span><a href="https://github.com/machiye">GitHub</a><span class="sep">/</span><a href="https://orcid.org/0000-0002-4002-1477">ORCID</a>
+      </p>
     </div>
   </header>
 
   <section>
     <h2>About</h2>
     <p>
-      I am a Ph.D. candidate in the Department of Mechanical Engineering at City University of Hong Kong (expected graduation: August 2027).
-      My research develops learning-based decision-making methods for complex industrial systems under uncertainty,
-      combining reinforcement learning, stochastic modeling, and optimization. Recent work spans risk-averse multi-agent
-      reinforcement learning for inventory management and language-model-assisted production and distribution
-      re-planning under supply chain disruptions.
+      I am a Ph.D. candidate in Industrial Engineering &amp; Operations Research at City University of Hong Kong,
+      expected to graduate in August 2027. My work sits between operations research and computer science:
+      I develop learning-based methods, mainly reinforcement learning and language models, for decision-making
+      in manufacturing and supply-chain systems under uncertainty.
     </p>
     <p>
-      Before CityU, I received my M.Eng. in Control Engineering from Beijing Institute of Technology and my B.Eng. from
-      Tianjin University of Science &amp; Technology.
+      Recent work includes risk-averse (CVaR) multi-agent reinforcement learning for inventory management under
+      disruptions, a lightweight instruction-following language model for supply-chain resilience management, and
+      language-model-assisted production and distribution re-planning. Earlier, I worked on stochastic modeling and
+      transient performance analysis of production lines.
     </p>
-  </section>
-
-  <section>
-    <h2>Research Interests</h2>
-    <div class="interests">
-      <span>Reinforcement Learning</span>
-      <span>Large Language Models</span>
-      <span>Optimization</span>
-      <span>Manufacturing Systems</span>
-    </div>
+    <p>
+      Before CityU, I received an M.Eng. in Control Engineering from Beijing Institute of Technology and a B.Eng.
+      from Tianjin University of Science &amp; Technology.
+    </p>
+    <p><strong>Research interests:</strong> reinforcement learning (multi-agent, risk-averse), large language models,
+      stochastic modeling and optimization, manufacturing and supply-chain systems.</p>
   </section>
 
   <section>
     <h2>Publications</h2>
 
-    <h3>Journal Papers</h3>
-    <div class="pub">
-      <div class="title"><a href="https://doi.org/10.1109/TII.2024.3452196" target="_blank" rel="noopener">Dynamic Modeling and Analysis of Bernoulli Production Lines With Small-Lot Orders and Product Quality Problems</a></div>
-      <div class="venue"><strong>C. Ma</strong>, Z. Jia, J. Zhang, M. Duan, W. Wang — <em>IEEE Transactions on Industrial Informatics</em>, 2025</div>
-    </div>
+    <h3>Journal Articles</h3>
+    <ul class="pubs">
+      <li>
+        <a class="ptitle" href="https://doi.org/10.1016/j.pnucene.2026.106621">A Transfer Learning-Assisted Unsupervised Clustering Approach for Unknown Fault Diagnosis of Nuclear Power Plant Equipment</a><br>
+        <span class="authors"><span class="me">C. Ma</span>, T. Yu, H. Chen, X. Pan, J. Zhao, W. Wang</span><br>
+        <span class="venue"><em>Progress in Nuclear Energy</em>, 2027</span>
+      </li>
+      <li>
+        <a class="ptitle" href="https://doi.org/10.1109/TII.2024.3452196">Dynamic Modeling and Analysis of Bernoulli Production Lines With Small-Lot Orders and Product Quality Problems</a><br>
+        <span class="authors"><span class="me">C. Ma</span>, Z. Jia, J. Zhang, M. Duan, W. Wang</span><br>
+        <span class="venue"><em>IEEE Transactions on Industrial Informatics</em>, 2025</span>
+      </li>
+      <li>
+        <a class="ptitle" href="https://doi.org/10.1016/j.ress.2025.111255">A Probabilistic Cost-Benefit Analysis Approach for Cyberattack Path Evaluation</a><br>
+        <span class="authors">J. Zhang, E. Zio, <span class="me">C. Ma</span>, K. Liu, W. Wang</span><br>
+        <span class="venue"><em>Reliability Engineering &amp; System Safety</em>, 2025</span>
+      </li>
+      <li>
+        <a class="ptitle" href="https://doi.org/10.1016/j.ijpe.2024.109399">An Agent-Based Cooperative Co-Evolutionary Framework for Optimizing the Production Planning of Energy Supply Chains Under Uncertainty Scenarios</a><br>
+        <span class="authors">S. Chen, <span class="me">C. Ma</span>, W. Wang, E. Zio</span><br>
+        <span class="venue"><em>International Journal of Production Economics</em>, 2024</span>
+      </li>
+      <li>
+        <a class="ptitle" href="https://doi.org/10.1109/LRA.2023.3262175">Dynamic Process Modeling and Real-Time Performance Evaluation of Rework Production System With Small-Lot Order</a><br>
+        <span class="authors">Z. Jia, Z. Ni, <span class="me">C. Ma</span></span><br>
+        <span class="venue"><em>IEEE Robotics and Automation Letters</em>, 2023</span>
+      </li>
+    </ul>
 
-    <div class="pub">
-      <div class="title"><a href="https://doi.org/10.1016/j.pnucene.2026.106621" target="_blank" rel="noopener">A Transfer Learning-Assisted Unsupervised Clustering Approach for Unknown Fault Diagnosis of Nuclear Power Plant Equipment</a></div>
-      <div class="venue"><strong>C. Ma</strong>, T. Yu, H. Chen, X. Pan, J. Zhao, W. Wang — <em>Progress in Nuclear Energy</em>, 2027</div>
-    </div>
+    <h3>Conference Papers &amp; Presentations</h3>
+    <ul class="pubs">
+      <li>
+        <span class="ptitle">A Lightweight Instruction-Following Language Model for Supply Chain Resilience Management</span><br>
+        <span class="authors"><span class="me">C. Ma</span>, W. Wang</span><br>
+        <span class="venue"><em>4th INFORMS Conference on Quality, Statistics, and Reliability (ICQSR 2026)</em>, Hong Kong, 2026</span>
+      </li>
+      <li>
+        <span class="ptitle">Inventory Management under Disruptions Using Risk-Averse Deep Reinforcement Learning</span><br>
+        <span class="authors"><span class="me">C. Ma</span>, W. Wang</span><br>
+        <span class="venue"><em>INFORMS Annual Meeting</em>, Atlanta, USA, 2025</span>
+      </li>
+      <li>
+        <span class="ptitle">Maintenance Decision-Making Optimization for Quality Degrading Production Systems through Deep Reinforcement Learning</span><br>
+        <span class="authors"><span class="me">C. Ma</span>, W. Wang</span><br>
+        <span class="venue"><em>PSAM17 &amp; ASRAM2024</em>, Sendai, Japan, 2024</span>
+      </li>
+    </ul>
 
-    <div class="pub">
-      <div class="title"><a href="https://doi.org/10.1016/j.ijpe.2024.109399" target="_blank" rel="noopener">An Agent-Based Cooperative Co-Evolutionary Framework for Optimizing the Production Planning of Energy Supply Chains Under Uncertainty Scenarios</a></div>
-      <div class="venue">S. Chen, <strong>C. Ma</strong>, W. Wang, E. Zio — <em>International Journal of Production Economics</em>, 2024</div>
-    </div>
-
-    <div class="pub">
-      <div class="title"><a href="https://doi.org/10.1109/LRA.2023.3262175" target="_blank" rel="noopener">Dynamic Process Modeling and Real-Time Performance Evaluation of Rework Production System With Small-Lot Order</a></div>
-      <div class="venue">Z. Jia, Z. Ni, <strong>C. Ma</strong> — <em>IEEE Robotics and Automation Letters</em>, 2023</div>
-    </div>
-
-    <div class="pub">
-      <div class="title"><a href="https://doi.org/10.1016/j.ress.2025.111255" target="_blank" rel="noopener">A Probabilistic Cost-Benefit Analysis Approach for Cyberattack Path Evaluation</a></div>
-      <div class="venue">J. Zhang, E. Zio, <strong>C. Ma</strong>, K. Liu, W. Wang — <em>Reliability Engineering &amp; System Safety</em>, 2025</div>
-    </div>
-
-    <h3>Conference</h3>
-    <div class="pub">
-      <div class="title">A Lightweight Instruction-Following Language Model for Supply Chain Resilience Management</div>
-      <div class="venue"><strong>C. Ma</strong>, W. Wang — <em>4th INFORMS Conference on Quality, Statistics, and Reliability (ICQSR 2026)</em>, City University of Hong Kong, Hong Kong, Jul. 5–9, 2026</div>
-    </div>
-
-    <div class="pub">
-      <div class="title">Inventory Management under Disruptions Using Risk-Averse Deep Reinforcement Learning</div>
-      <div class="venue"><strong>C. Ma</strong>, W. Wang — <em>2025 INFORMS Annual Meeting</em>, Atlanta, USA, Oct. 26–29, 2025</div>
-    </div>
-
-    <div class="pub">
-      <div class="title">Maintenance Decision-Making Optimization for Quality Degrading Production Systems through Deep Reinforcement Learning</div>
-      <div class="venue"><strong>C. Ma</strong>, W. Wang — <em>17th International Conference on Probabilistic Safety Assessment and Management &amp; Asian Symposium on Risk Assessment and Management (PSAM17 &amp; ASRAM2024)</em>, Sendai, Japan, Oct. 7–11, 2024</div>
-    </div>
-
-    <h3>Manuscripts</h3>
-    <div class="pub">
-      <div class="title">Language Model-Assisted Rapid Production and Distribution Re-Planning Under Disruptions in Energy Supply Chains</div>
-      <div class="venue"><strong>C. Ma</strong>, S. Chen, E. Zio, J. Chen, Z. Jia, X.-W. Wang</div>
-      <div class="status">Under review at International Journal of Production Economics</div>
-    </div>
-
-    <div class="pub">
-      <div class="title">Risk-Averse Multi-Agent Reinforcement Learning for Inventory Management in Single-Manufacturer Multiretailer Systems Under Uncertain Disruptions</div>
-      <div class="venue"><strong>C. Ma</strong>, X.-W. Wang, X. Zhao, M. Xie</div>
-      <div class="status">Manuscript in preparation</div>
-    </div>
-
-    <div class="pub">
-      <div class="title">Heterogeneous Risk-Sensitive Multi-Agent Reinforcement Learning for Production Planning and Inventory Management Under Disruptions</div>
-      <div class="venue"><strong>C. Ma</strong> et al.</div>
-      <div class="status">Manuscript in preparation</div>
-    </div>
+    <h3>Under Review &amp; In Preparation</h3>
+    <ul class="pubs">
+      <li>
+        <span class="ptitle">Language Model-Assisted Rapid Production and Distribution Re-Planning Under Disruptions in Energy Supply Chains</span><br>
+        <span class="authors"><span class="me">C. Ma</span>, S. Chen, E. Zio, J. Chen, Z. Jia, X.-W. Wang</span><br>
+        <span class="venue">Under review at <em>International Journal of Production Economics</em></span>
+      </li>
+      <li>
+        <span class="ptitle">Risk-Averse Multi-Agent Reinforcement Learning for Inventory Management in Single-Manufacturer Multiretailer Systems Under Uncertain Disruptions</span><br>
+        <span class="authors"><span class="me">C. Ma</span>, X.-W. Wang, X. Zhao, M. Xie</span><br>
+        <span class="venue">In preparation</span>
+      </li>
+      <li>
+        <span class="ptitle">Heterogeneous Risk-Sensitive Multi-Agent Reinforcement Learning for Production Planning and Inventory Management Under Disruptions</span><br>
+        <span class="authors"><span class="me">C. Ma</span> et al.</span><br>
+        <span class="venue">In preparation</span>
+      </li>
+    </ul>
   </section>
 
   <section>
     <h2>Education</h2>
-    <div class="edu-item">
-      <div><div class="degree">Ph.D. Candidate, Industrial Engineering &amp; Operations Research</div><div class="school">City University of Hong Kong — Department of Mechanical Engineering</div></div>
-      <div class="years">Sep. 2023 – Present</div>
+    <div class="row">
+      <div><strong>Ph.D., Industrial Engineering &amp; Operations Research</strong><br><span class="muted">City University of Hong Kong</span></div>
+      <div class="when">2023 – present</div>
     </div>
-    <div class="edu-item">
-      <div><div class="degree">M.Eng., Control Engineering</div><div class="school">Beijing Institute of Technology — School of Automation</div></div>
-      <div class="years">Sep. 2020 – Jun. 2023</div>
+    <div class="row">
+      <div><strong>M.Eng., Control Engineering</strong><br><span class="muted">Beijing Institute of Technology</span></div>
+      <div class="when">2020 – 2023</div>
     </div>
-    <div class="edu-item">
-      <div><div class="degree">B.Eng., Measurement and Control Technology &amp; Instrument</div><div class="school">Tianjin University of Science &amp; Technology</div></div>
-      <div class="years">Sep. 2016 – Jun. 2020</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Research Projects</h2>
-
-    <div class="pub">
-      <div class="title">Risk-Averse Multi-Agent RL for Decision-Making under Uncertain Disruptions</div>
-      <div class="status">Jan. 2022 – Dec. 2024 · Core Member · National Natural Science Foundation of China · PI: Prof. Xi-Wei Wang, City University of Hong Kong</div>
-      <div class="desc">Extended MAPPO with a sample-based GAE estimator optimizing a CVaR objective rather than expected return, keeping decentralized policies stable in the tail; evaluated on multi-echelon inventory control under stochastic disruptions.</div>
-    </div>
-
-    <div class="pub">
-      <div class="title">Cooperative Multi-Agent RL for Autonomous Production Control</div>
-      <div class="status">Nov. 2021 – Oct. 2024 · Participant · National Key R&amp;D Program Youth Project · PI: Prof. Gang Wang, Beijing Institute of Technology</div>
-      <div class="desc">Formulated adaptive maintenance of degraded machines as a cooperative Dec-POMDP; trained decentralized policies with QMIX value factorization under CTDE.</div>
-    </div>
-
-    <div class="pub">
-      <div class="title">Transient Performance Evaluation for Complex Production Systems</div>
-      <div class="status">Jan. 2022 – Dec. 2024 · Core Member · National Natural Science Foundation of China · PI: Prof. Zhiyang Jia, Beijing Institute of Technology</div>
-      <div class="desc">Derived exact transient dynamics for two-machine one-buffer lines and a recursive algorithm extending them to general serial lines — the Markov-chain models behind the simulation environments used in the RL work above.</div>
+    <div class="row">
+      <div><strong>B.Eng., Measurement and Control Technology &amp; Instrument</strong><br><span class="muted">Tianjin University of Science &amp; Technology</span></div>
+      <div class="when">2016 – 2020</div>
     </div>
   </section>
 
   <section>
     <h2>Patents</h2>
-    <ul>
-      <li>Z. Jia, <strong>C. Ma</strong>, Z. Ni. Transient performance analysis method for production lines with quality problems. Chinese Patent CN114491994B, granted Sept. 17, 2024.</li>
-      <li>Z. Jia, Z. Ni, <strong>C. Ma</strong>. Transient analysis method for rework systems under customized production. Chinese Patent CN114398782B, granted Sept. 17, 2024.</li>
+    <ul class="plain">
+      <li>Z. Jia, <span class="me">C. Ma</span>, Z. Ni. Transient performance analysis method for production lines with quality problems. CN114491994B, 2024.</li>
+      <li>Z. Jia, Z. Ni, <span class="me">C. Ma</span>. Transient analysis method for rework systems under customized production. CN114398782B, 2024.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Honors &amp; Awards</h2>
-    <div class="edu-item">
-      <div><div class="degree">Research Tuition Scholarship</div><div class="school">City University of Hong Kong</div></div>
-      <div class="years">Sep. 2025</div>
+    <h2>Honors</h2>
+    <div class="row">
+      <div>Research Tuition Scholarship, City University of Hong Kong</div>
+      <div class="when">2025</div>
     </div>
-    <div class="edu-item">
-      <div><div class="degree">Outstanding Academic Performance Award for Research Degree Students</div><div class="school">City University of Hong Kong</div></div>
-      <div class="years">Aug. 2025</div>
+    <div class="row">
+      <div>Outstanding Academic Performance Award for Research Degree Students, City University of Hong Kong</div>
+      <div class="when">2025</div>
     </div>
   </section>
 
-  <footer>
-    © 2026 Chiye Ma · Last updated November 2026
-  </footer>
+  <footer>Last updated December 2026</footer>
 
-</div>
+</main>
 </body>
 </html>
